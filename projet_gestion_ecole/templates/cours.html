@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>Liste des cours</title>
+
+    <!-- Importation de Bootstrap pour améliorer le style de la page -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<!-- container : centre le contenu de la page
+     mt-4 : ajoute une marge en haut -->
+<body class="container mt-4">
+
+
+<!-- Titre affiché dans la page -->
+<h2>Liste des cours</h2>
+
+
+<!-- Création d'un tableau Bootstrap
+     table : style du tableau
+     table-striped : lignes alternées pour une meilleure lisibilité -->
+<table class="table table-striped">
+
+<!-- Première ligne du tableau : les titres des colonnes -->
+<tr>
+
+    <!-- colonne pour afficher l'identifiant du cours -->
+    <th>ID</th>
+
+    <!-- colonne pour afficher le nom du cours -->
+    <th>Nom du cours</th>
+
+</tr>
+
+
+<!-- Boucle Jinja2 utilisée par Flask
+     Elle parcourt la liste "cours" envoyée par Flask -->
+{% for c in cours %}
+
+<tr>
+
+    <!-- afficher l'id du cours -->
+    <td>{{ c.id }}</td>
+
+    <!-- afficher le nom du cours -->
+    <td>{{ c.nom_cours }}</td>
+
+</tr>
+
+<!-- fin de la boucle -->
+{% endfor %}
+
+</table>
+
+
+<!-- Bouton qui permet de retourner à la page d'accueil -->
+<a href="/" class="btn btn-secondary">Retour</a>
+
+
+</body>
+</html>

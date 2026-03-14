@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>Notes</title>
+
+    <!-- Importation de Bootstrap pour améliorer le style de la page -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<!-- container : centre le contenu
+     mt-4 : ajoute une marge en haut -->
+<body class="container mt-4">
+
+
+<!-- Titre qui affiche les notes d'un élève
+     eleve.nom et eleve.prenom viennent de Flask -->
+<h2>Notes de {{ eleve.nom }} {{ eleve.prenom }}</h2>
+
+
+<!-- Condition Jinja2 : vérifier si la liste des notes existe -->
+{% if notes %}
+
+<!-- Création d'un tableau pour afficher les notes -->
+<table class="table table-bordered">
+
+<!-- Ligne contenant les titres des colonnes -->
+<tr>
+
+    <!-- colonne pour le nom du cours -->
+    <th>Cours</th>
+
+    <!-- colonne pour la note -->
+    <th>Note</th>
+
+</tr>
+
+
+<!-- Boucle Jinja2 qui parcourt la liste des notes -->
+{% for n in notes %}
+
+<tr>
+
+    <!-- afficher le nom du cours -->
+    <td>{{ n.nom_cours }}</td>
+
+    <!-- afficher la note obtenue -->
+    <td>{{ n.note }}</td>
+
+</tr>
+
+<!-- fin de la boucle -->
+{% endfor %}
+
+</table>
+
+
+<!-- Sinon (si aucune note n'existe) -->
+{% else %}
+
+<!-- message d'avertissement Bootstrap -->
+<div class="alert alert-warning">
+
+Aucune note enregistrée
+
+</div>
+
+<!-- fin de la condition -->
+{% endif %}
+
+
+<!-- Bouton pour retourner à la page principale -->
+<a href="/" class="btn btn-secondary">
+
+Retour
+
+</a>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>Inscription élève</title>
+
+    <!-- Importation de Bootstrap pour donner un design moderne à la page -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<!-- container : centre le contenu de la page
+     mt-4 : ajoute une marge en haut -->
+<body class="container mt-4">
+
+<!-- Titre principal de la page -->
+<h2>Inscription d'un élève</h2>
+
+
+<!-- Formulaire utilisé pour envoyer les données au serveur Flask
+     method="POST" signifie que les données seront envoyées au serveur -->
+<form method="POST">
+
+    <!-- Champ pour saisir le nom -->
+    <div class="mb-3">
+
+        <!-- Label (texte qui décrit le champ) -->
+        <label class="form-label">Nom</label>
+
+        <!-- Champ de saisie texte -->
+        <input type="text" name="nom" class="form-control" required>
+
+        <!-- name="nom" est le nom utilisé par Flask pour récupérer la valeur -->
+        <!-- required signifie que ce champ est obligatoire -->
+
+    </div>
+
+
+    <!-- Champ pour saisir le prénom -->
+    <div class="mb-3">
+
+        <label class="form-label">Prénom</label>
+
+        <!-- champ de saisie pour le prénom -->
+        <input type="text" name="prenom" class="form-control" required>
+
+    </div>
+
+
+    <!-- Sélection de la salle -->
+    <div class="mb-3">
+
+        <label class="form-label">Salle</label>
+
+        <!-- Liste déroulante -->
+        <select name="salle_id" class="form-select" required>
+
+            <!-- Boucle Jinja2 pour parcourir la liste des salles envoyées par Flask -->
+            {% for s in salles %}
+
+            <!-- Option dans la liste -->
+            <option value="{{ s.id }}">
+
+                <!-- nom de la salle -->
+                {{ s.nom_salle }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- Bouton pour enregistrer l'élève -->
+    <button class="btn btn-success">
+
+        Enregistrer
+
+    </button>
+
+
+    <!-- Bouton pour retourner à la page principale -->
+    <a href="/" class="btn btn-secondary">
+
+        Retour
+
+    </a>
+
+</form>
+
+</body>
+</html>

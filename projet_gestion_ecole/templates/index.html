@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>Gestion scolaire</title>
+
+    <!-- Importation de Bootstrap pour donner un design moderne -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<!-- container : centre le contenu
+     mt-4 : ajoute une marge en haut -->
+<body class="container mt-4">
+
+<!-- Titre principal de la page -->
+<h2>Gestion scolaire</h2>
+
+
+<!-- Bouton pour ajouter un élève
+     btn-primary : couleur bleue
+     mb-2 : marge en bas -->
+<a href="/ajouter_eleve" class="btn btn-primary mb-2">
+➕ Élève
+</a>
+
+
+<!-- Bouton pour ajouter un cours
+     btn-success : couleur verte -->
+<a href="/ajouter_cours" class="btn btn-success mb-2">
+➕ Cours
+</a>
+
+
+<!-- Bouton pour ajouter une note
+     btn-warning : couleur jaune -->
+<a href="/ajouter_note" class="btn btn-warning mb-2">
+➕ Note
+</a>
+
+
+
+<!-- Tableau qui affiche la liste des élèves -->
+<table class="table table-bordered mt-3">
+
+<!-- Ligne contenant les titres des colonnes -->
+<tr>
+
+    <!-- colonne nom -->
+    <th>Nom</th>
+
+    <!-- colonne prénom -->
+    <th>Prénom</th>
+
+    <!-- colonne salle -->
+    <th>Salle</th>
+
+    <!-- colonne actions -->
+    <th>Actions</th>
+
+</tr>
+
+
+<!-- Boucle Jinja2 utilisée par Flask
+     elle parcourt la liste "eleves" envoyée par Flask -->
+{% for e in eleves %}
+
+<tr>
+
+    <!-- afficher le nom de l'élève -->
+    <td>{{ e.nom }}</td>
+
+    <!-- afficher le prénom de l'élève -->
+    <td>{{ e.prenom }}</td>
+
+    <!-- afficher la salle de l'élève -->
+    <td>{{ e.nom_salle }}</td>
+
+    <td>
+
+        <!-- bouton pour voir les notes de cet élève
+             e.id permet d'envoyer l'identifiant de l'élève -->
+        <a href="/notes/{{ e.id }}" class="btn btn-sm btn-info">
+
+            📊 Notes
+
+        </a>
+
+    </td>
+
+</tr>
+
+<!-- fin de la boucle -->
+{% endfor %}
+
+</table>
+
+
+
+<!-- Bouton pour aller à la page des cours -->
+<a href="/cours" class="btn btn-secondary mt-3">
+
+📘 Voir les cours
+
+</a>
+
+</body>
+</html>

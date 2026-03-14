@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>Ajouter note</title>
+
+    <!-- Importation de Bootstrap pour améliorer le design -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<!-- container : centre le contenu de la page
+     mt-4 : ajoute une marge en haut -->
+<body class="container mt-4">
+
+<!-- Titre de la page -->
+<h2>Ajouter une note</h2>
+
+
+<!-- Formulaire pour envoyer les données au serveur Flask -->
+<form method="POST">
+
+
+<!-- Liste déroulante pour choisir l'élève -->
+<select name="eleve_id" class="form-select mb-3" required>
+
+    <!-- Boucle Jinja2 qui parcourt la liste des élèves envoyée par Flask -->
+    {% for e in eleves %}
+
+    <!-- Option de la liste -->
+    <option value="{{ e.id }}">
+
+        <!-- afficher le nom et le prénom de l'élève -->
+        {{ e.nom }} {{ e.prenom }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+
+<!-- Liste déroulante pour choisir le cours -->
+<select name="cours_id" class="form-select mb-3" required>
+
+    <!-- Boucle Jinja2 qui parcourt la liste des cours -->
+    {% for c in cours %}
+
+    <!-- option du cours -->
+    <option value="{{ c.id }}">
+
+        <!-- nom du cours -->
+        {{ c.nom_cours }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+
+<!-- Champ pour saisir la note -->
+<input 
+type="number" 
+step="0.01" 
+name="note" 
+class="form-control mb-3" 
+placeholder="Note" 
+required>
+
+
+<!--
+type="number" : permet de saisir uniquement un nombre
+step="0.01" : permet d'accepter les nombres décimaux
+placeholder : texte affiché dans le champ
+-->
+
+
+<!-- Bouton pour enregistrer la note -->
+<button class="btn btn-warning">
+
+Enregistrer
+
+</button>
+
+
+<!-- Bouton pour retourner à la page principale -->
+<a href="/" class="btn btn-secondary">
+
+Retour
+
+</a>
+
+</form>
+
+</body>
+</html>
